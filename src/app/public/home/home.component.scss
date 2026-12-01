@@ -68,9 +68,11 @@ ul, ol{list-style:none; margin:0; padding:0;}
 .text-link:hover svg{transform:translateX(5px);}
 
 /* ========= Hero ========= */
-/* Full-bleed photo in the college uniform colours, black and white: a
-   black shade behind the white text on the left that opens up to the
-   right so the building reads. */
+/* Full-bleed photo in the college uniform colours, black and white: the
+   college photo itself is shown in greyscale, under a black shade behind
+   the white text on the left that opens up to the right so the building
+   reads. The buttons here are white/black too; the rest of the home page
+   keeps its colours. */
 .hero{
   position:relative;
   overflow:hidden;
@@ -84,7 +86,7 @@ ul, ol{list-style:none; margin:0; padding:0;}
 .hero-img{
   position:absolute; inset:0;
   background-size:cover; background-position:center 40%;
-  filter:saturate(.72) contrast(1.05);
+  filter:grayscale(1) contrast(1.08);
   background-color:var(--hero-black);
   animation:hero-settle 2.4s var(--ease-out) both;
 }
@@ -116,6 +118,10 @@ ul, ol{list-style:none; margin:0; padding:0;}
 }
 .hero-desc{font-size:1.04rem; line-height:1.7; color:rgba(255,255,255,.78); margin:0 0 36px; max-width:540px;}
 .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
+.hero-actions .btn-gold{background:#fff; color:var(--hero-black); border-color:#fff;}
+.hero-actions .btn-gold:hover{background:#e6e6e6; border-color:#e6e6e6;}
+.hero-actions .btn-ghost{color:#fff; border-color:rgba(255,255,255,.6);}
+.hero-actions .btn-ghost:hover{background:#fff; color:var(--hero-black); border-color:#fff;}
 
 /* CMS banner text (CKEditor): same hierarchy as the built-in text — first
    line title, second tagline, rest description. The layout owns size and
