@@ -298,8 +298,8 @@ html.nav-drawer-open {
 
 /* Newspaper-style drop cap on the first real paragraph of CMS text
    (marked by markDropCap via `safeHtml: true`): the first letter set large
-   in the display serif, ink black (not bold, not maroon), about three
-   lines tall. */
+   in the display serif, maroon, upright and not bold, about three lines
+   tall. */
 .rich-text p.drop-cap::first-letter{
   float:left;
   font-family:var(--font-display);
@@ -308,7 +308,7 @@ html.nav-drawer-open {
   font-weight:500;
   font-style:normal;
   text-transform:uppercase;
-  color:#111;
+  color:var(--seal);
   margin:.06em .08em 0 0;
   padding-right:.02em;
 }
