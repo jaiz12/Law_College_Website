@@ -202,7 +202,7 @@ export class SiteFooterComponent implements OnInit {
 
   /** Scroll-to-top only appears once the visitor has scrolled down a bit
    *  (was always visible, even at the very top of the page). */
-  readonly toTopThreshold = 400;
+  readonly toTopThreshold = 250;
   showToTop = false;
 
   @HostListener('window:scroll')

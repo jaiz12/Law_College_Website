@@ -134,17 +134,21 @@ ul{list-style:none; margin:0; padding:0;}
 .admission-ribbon:hover{padding-top:24px; padding-bottom:24px;}
 .to-top{
   position:fixed; right:20px; bottom:20px;
-  width:46px; height:46px; border-radius:50%;
-  /* Gold stays visible over both the ivory page and the dark footer. */
-  background:var(--brass); color:var(--chamber-950); border:none; font-weight:800;
-  font-size:1.1rem; cursor:pointer; box-shadow:var(--shadow);
+  width:50px; height:50px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; padding:0;
+  /* Black disc with a white arrow and ring: reads on the ivory page and on
+     the dark footer alike. */
+  background:var(--hero-black); color:#fff; border:2px solid #fff;
+  cursor:pointer; box-shadow:0 8px 22px -6px rgba(0,0,0,.55);
   z-index:90;
   /* Hidden until the page is scrolled (showToTop), then eases in. */
   opacity:0; visibility:hidden; pointer-events:none;
   transform:translateY(12px) scale(.85);
   transition:opacity .3s ease, transform .35s cubic-bezier(.16,1,.3,1), visibility 0s .35s, background .3s ease;
 }
-.to-top:hover{background:var(--brass-light);}
+.to-top svg{width:22px; height:22px; transition:transform .3s var(--ease-out);}
+.to-top:hover{background:#333;}
+.to-top:hover svg{transform:translateY(-3px);}
 .to-top.is-visible{
   opacity:1; visibility:visible; pointer-events:auto;
   transform:none;
