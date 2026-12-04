@@ -16,6 +16,7 @@ import { SiteNavService } from '../../services/site-nav.service';
 import { SiteTitleStrategy } from '../../services/site-title.strategy';
 import { isAbsoluteHttpUrl } from '../../services/url.util';
 import { PageBannerComponent } from '../../shared/page-banner/page-banner.component';
+import { NoUpscaleDirective } from '../../shared/no-upscale.directive';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { SiteHeaderComponent } from '../../shared/site-header/site-header.component';
 import { SiteFooterComponent } from '../../shared/site-footer/site-footer.component';
@@ -94,7 +95,7 @@ export function toTiers<T extends { id: number; parentId: number | null }>(peopl
 @Component({
   selector: 'app-cms-page',
   standalone: true,
-  imports: [CommonModule, RouterModule, SafeHtmlPipe, PageBannerComponent, RevealDirective, SiteHeaderComponent, SiteFooterComponent],
+  imports: [CommonModule, RouterModule, SafeHtmlPipe, PageBannerComponent, RevealDirective, NoUpscaleDirective, SiteHeaderComponent, SiteFooterComponent],
   templateUrl: './cms-page.component.html',
   styleUrl: './cms-page.component.scss'
 })

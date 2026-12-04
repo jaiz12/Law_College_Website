@@ -24,7 +24,7 @@
                   <video [src]="item.url" preload="metadata" muted></video>
                   <span class="play-badge" aria-hidden="true">&#9654;</span>
                 } @else {
-                  <img [src]="item.url" [alt]="album.name + ' photo ' + (i + 1)" loading="lazy">
+                  <img appNoUpscale [src]="item.url" [alt]="album.name + ' photo ' + (i + 1)" loading="lazy">
                 }
               </button>
             </li>
@@ -43,7 +43,7 @@
           <li>
             <a class="album-card" [routerLink]="[galleryPath, a.id]">
               @if (a.coverUrl) {
-                <img class="album-cover" [src]="a.coverUrl" [alt]="a.name" loading="lazy">
+                <img appNoUpscale class="album-cover" [src]="a.coverUrl" [alt]="a.name" loading="lazy">
               } @else {
                 <span class="album-cover album-cover-empty" aria-hidden="true">&#128247;</span>
               }

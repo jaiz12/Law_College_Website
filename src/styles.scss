@@ -317,3 +317,17 @@ html.nav-drawer-open {
 }
 /* Short lead text is already set large: a smaller cap keeps it in scale. */
 .rich-text.is-short p.drop-cap::first-letter{font-size:2.5em;}
+
+/* CMS image smaller than its box (set by NoUpscaleDirective): shown whole at
+   its own size and shape, centred in the same box - never stretched, never
+   blown up into a blurry picture. */
+img.img-small{
+  object-fit:scale-down !important;
+  object-position:center !important;
+}
+
+/* CMS image whose file is missing on the server: no broken-image icon and
+   no empty frame left behind. */
+img.img-broken{display:none !important;}
+.card-media:has(> img.img-broken),
+.media-tile:has(> img.img-broken){display:none !important;}

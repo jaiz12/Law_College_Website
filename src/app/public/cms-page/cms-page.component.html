@@ -22,7 +22,7 @@
                 <li class="card" [appReveal]="(i % 3) * 0.08">
                   @if (item.imageUrl) {
                     <div class="card-media">
-                      <img class="card-image" [src]="item.imageUrl" [alt]="item.title" loading="lazy">
+                      <img appNoUpscale class="card-image" [src]="item.imageUrl" [alt]="item.title" loading="lazy">
                     </div>
                   }
                   <div class="card-body">
@@ -175,7 +175,7 @@
         <li class="person" [appReveal]="(i % 4) * 0.07">
           <span class="person-frame">
             @if (person.imageUrl && !brokenPhotos.has(person.id)) {
-              <img class="person-photo" [src]="person.imageUrl" [alt]="person.name" loading="lazy" (error)="onPhotoError(person.id)">
+              <img appNoUpscale class="person-photo" [src]="person.imageUrl" [alt]="person.name" loading="lazy" (error)="onPhotoError(person.id)">
             } @else {
               <span class="person-photo person-initial" aria-hidden="true">{{ person.name.charAt(0) }}</span>
             }

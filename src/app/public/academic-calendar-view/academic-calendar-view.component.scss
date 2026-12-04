@@ -46,8 +46,13 @@
   line-height:1.6;
 }
 .calendar-image{
-  width:100%;
+  /* Full width at most, never enlarged past the uploaded file's own size
+     (a small upload stays sharp instead of being blown up). */
+  display:block;
+  width:auto;
+  max-width:100%;
   height:auto;
+  margin:0 auto;
   object-fit:contain;
   border-radius:4px;
 }
