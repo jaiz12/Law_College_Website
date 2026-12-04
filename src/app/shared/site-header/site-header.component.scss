@@ -30,9 +30,13 @@ button{font-family:inherit;}
   top:var(--sticky-top, 0px);
   z-index:100;
 }
+/* Header and nav bar in the college uniform colours, black and white
+   (client feedback 2026-12): white logo row with black type, black nav
+   bar with white type. The ticker strip and the white dropdown panels
+   keep the site palette. */
 .site-header{
-  background:var(--chamber-900);
-  color:#fff;
+  background:#fff;
+  color:var(--hero-black);
   transition:box-shadow .4s var(--ease-out);
 }
 .site-header.is-scrolled{box-shadow:0 14px 34px -18px rgba(0,0,0,.65);}
@@ -117,7 +121,7 @@ button{font-family:inherit;}
   width:78px; height:78px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
   background:var(--parchment);
-  box-shadow:0 0 0 2px var(--brass), 0 0 0 5px var(--chamber-900), 0 0 0 6px rgba(197,161,87,.45);
+  box-shadow:0 0 0 2px var(--hero-black), 0 0 0 5px #fff, 0 0 0 6px rgba(0,0,0,.35);
   transition:transform .6s var(--ease-out);
 }
 .brand:hover .brand-seal{transform:rotate(-8deg) scale(1.04);}
@@ -128,7 +132,7 @@ button{font-family:inherit;}
 .brand-title{
   display:block;
   font-family:var(--font-display);
-  font-size:1.4rem; font-weight:500; color:#fff; line-height:1.2;
+  font-size:1.4rem; font-weight:500; color:var(--hero-black); line-height:1.2;
   letter-spacing:.01em;
   white-space:normal;
 }
@@ -141,29 +145,29 @@ button{font-family:inherit;}
 .brand-title ::ng-deep p + p{
   font-family:var(--font-body);
   font-size:.7rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--brass-light);
+  color:#555;
   margin-top:6px;
 }
 .header-actions{display:flex; align-items:center; gap:12px; flex-shrink:0;}
 
-/* Solid mahogany, flat and tight — same build as the home .btn-gold. */
+/* Solid black on the white header, flat and tight. */
 .apply-btn{
   display:inline-flex; align-items:center; gap:8px;
   height:42px; padding:0 20px;
-  background:var(--seal); color:var(--parchment);
-  border:1px solid var(--seal);
+  background:var(--hero-black); color:#fff;
+  border:1px solid var(--hero-black);
   font-size:.76rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
   border-radius:3px;
   transition:background-color .25s ease, border-color .25s ease;
 }
 .apply-btn svg{width:15px; height:15px; transition:transform .3s var(--ease-out);}
-.apply-btn:hover{background:var(--seal-dark); border-color:var(--seal-dark);}
+.apply-btn:hover{background:#333; border-color:#333;}
 .apply-btn:hover svg{transform:translateX(3px);}
 
 /* ========= Row 2: primary nav ========= */
 .main-nav{
-  background:var(--chamber-950);
-  border-top:1px solid rgba(197,161,87,.16);
+  background:#000;
+  border-top:1px solid rgba(255,255,255,.14);
 }
 /* Direct-child only — a plain ".main-nav ul" descendant selector would also
    match .sub-nav (nested one level deeper) and force it horizontal too. */
@@ -175,10 +179,10 @@ button{font-family:inherit;}
   padding:14px 0; white-space:nowrap; cursor:pointer;
   transition:color .25s ease;
 }
-/* Gold rule grows under the hovered / current section. */
+/* White rule grows under the hovered / current section. */
 .nav-inner > ul > li > a::after{
   content:''; position:absolute; left:0; right:0; bottom:8px; height:2px;
-  background:var(--brass);
+  background:#fff;
   transform:scaleX(0); transform-origin:left;
   transition:transform .45s var(--ease-out);
 }
@@ -190,7 +194,7 @@ button{font-family:inherit;}
 .nav-inner > ul > li > a.active::after,
 .nav-inner > ul > li.active > a::after,
 .nav-inner > ul > li > a:hover::after{transform:scaleX(1);}
-.chev{width:13px; height:13px; flex-shrink:0; color:var(--brass); transition:transform .35s var(--ease-out);}
+.chev{width:13px; height:13px; flex-shrink:0; color:rgba(255,255,255,.7); transition:transform .35s var(--ease-out);}
 
 .has-sub{position:relative;}
 
@@ -298,7 +302,7 @@ button{font-family:inherit;}
   justify-content:center;
   gap:5px;
   width:44px; height:44px;
-  border:1px solid rgba(197,161,87,.5);
+  border:1px solid rgba(0,0,0,.5);
   border-radius:4px;
   background:transparent;
   cursor:pointer;
@@ -307,7 +311,7 @@ button{font-family:inherit;}
 }
 .nav-toggle span{
   display:block; width:18px; height:2px; margin:0 auto;
-  background:var(--brass-light); border-radius:2px;
+  background:var(--hero-black); border-radius:2px;
   transition:transform .35s var(--ease-out), opacity .2s;
 }
 .nav-toggle.is-active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
@@ -336,8 +340,8 @@ button{font-family:inherit;}
     top:var(--drawer-top, 72px);
     left:0; right:0;
     max-height:calc(100vh - var(--drawer-top, 72px));
-    background:var(--chamber-900);
-    border-top:1px solid rgba(197,161,87,.3);
+    background:var(--hero-black);
+    border-top:1px solid rgba(255,255,255,.2);
     overflow-y:auto;
     transform:translateY(-12px);
     opacity:0;
@@ -357,12 +361,12 @@ button{font-family:inherit;}
   .main-nav .nav-inner > ul > li{border-bottom:1px solid rgba(255,255,255,.08);}
   .main-nav .nav-inner > ul > li > a{padding:15px 18px; justify-content:space-between; font-size:.95rem;}
   .nav-inner > ul > li > a::after{display:none;}
-  .nav-inner > ul > li.active > a{color:var(--brass-light);}
+  .nav-inner > ul > li.active > a{color:#fff; font-weight:600;}
 
   /* Level 2 — accordion inside the drawer. */
   .sub-nav{
     position:static; opacity:1; visibility:visible; transform:none;
-    background:rgba(5,15,34,.55); color:rgba(255,255,255,.85);
+    background:rgba(255,255,255,.04); color:rgba(255,255,255,.85);
     box-shadow:none; border:none; border-radius:0;
     max-height:0; overflow:hidden; padding:0 12px;
     transition:max-height .4s var(--ease-out), padding .3s ease;
@@ -373,17 +377,17 @@ button{font-family:inherit;}
   .has-sub.open-sub > a .chev{transform:rotate(180deg);}
   .sub-row > a, .flyout a{white-space:normal; padding:11px 12px;}
   .sub-row > a:hover, .sub-row > a.active,
-  .flyout a:hover, .flyout a.active{background:rgba(197,161,87,.12); color:var(--brass-light);}
+  .flyout a:hover, .flyout a.active{background:rgba(255,255,255,.1); color:#fff;}
 
   /* Level 3 — nested accordion under its entry. */
-  .flyout-toggle{width:40px; height:40px; color:var(--brass-light);}
+  .flyout-toggle{width:40px; height:40px; color:#fff;}
   .flyout-toggle:hover{background:rgba(255,255,255,.06);}
   .open-flyout > .sub-row .flyout-toggle{transform:rotate(90deg);}
   .flyout,
   .has-sub:nth-child(n+7) .flyout{
     position:static; opacity:1; visibility:visible; transform:none;
     min-width:0; background:transparent; box-shadow:none; border-radius:0;
-    border:0; border-left:2px solid rgba(197,161,87,.45);
+    border:0; border-left:2px solid rgba(255,255,255,.35);
     margin-left:14px; padding:0 0 0 6px;
     max-height:0; overflow:hidden;
     transition:max-height .4s var(--ease-out);
@@ -398,7 +402,7 @@ button{font-family:inherit;}
   .ticker-all{padding:0 16px 0 14px;}
   .header-top{padding-top:12px; padding-bottom:12px;}
   .brand{gap:12px;}
-  .brand-seal{width:46px; height:46px; box-shadow:0 0 0 2px var(--brass), 0 0 0 4px var(--chamber-900), 0 0 0 5px rgba(197,161,87,.45);}
+  .brand-seal{width:46px; height:46px; box-shadow:0 0 0 2px var(--hero-black), 0 0 0 4px #fff, 0 0 0 5px rgba(0,0,0,.35);}
   .brand-logo{width:38px; height:38px;}
   /* Small enough that the full college name fits beside the logo + toggle. */
   .brand-title{font-size:.86rem;}
