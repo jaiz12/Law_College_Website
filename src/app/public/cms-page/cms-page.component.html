@@ -81,7 +81,7 @@
                   </figure>
                 }
                 @if (record.html && !bodyIsDocs) {
-                  <div class="content-body rich-text" [class.is-short]="isShort" [class.has-dropcap]="!isShort"
+                  <div class="content-body rich-text" [class.is-short]="isShort"
                        [innerHTML]="record.html | safeHtml"></div>
                 }
 

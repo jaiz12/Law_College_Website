@@ -131,7 +131,7 @@ export class CmsPageComponent implements OnInit {
   tiers: CmsItemView[][] = [];
   /** Photos that failed to load (missing on the server): show the initial. */
   readonly brokenPhotos = new Set<number>();
-  /** Only a line or two of text: set larger, as a lead, instead of with a drop cap. */
+  /** Only a line or two of text: set larger, as a lead. */
   isShort = false;
 
   /** Sibling pages for the side rail (content and item pages only). */
