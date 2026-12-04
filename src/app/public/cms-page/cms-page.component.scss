@@ -248,28 +248,25 @@
 }
 .people-tier.is-top > .person{flex-basis:300px;}
 
-// Arched portrait frame with an offset gold outline.
+// Straight, centred portrait with an even gold ring. (The old outline sat
+// 8px down-right of the photo, which made portraits look tilted.)
 .person-frame{
   position:relative;
   width:150px; height:180px;
   margin-bottom:14px;
-  &::after{
-    content:''; position:absolute; inset:0;
-    transform:translate(8px, 8px);
-    border:1px solid var(--brass);
-    border-radius:999px 999px 2px 2px;
-    z-index:0;
-    transition:transform .6s var(--ease-out);
-  }
+  padding:5px;
+  border:1px solid var(--brass);
+  border-radius:999px 999px 6px 6px;
+  box-sizing:content-box;
 }
-.person:hover .person-frame::after{transform:translate(4px, 4px);}
 .person-photo{
-  position:relative; z-index:1;
+  position:relative;
   display:block;
   width:100%;
   height:100%;
-  border-radius:999px 999px 2px 2px;
+  border-radius:999px 999px 3px 3px;
   object-fit:cover;
+  object-position:center top;
   background:var(--parchment-deep);
 }
 .person-initial{
