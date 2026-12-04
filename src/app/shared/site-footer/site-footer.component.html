@@ -18,9 +18,11 @@
     <div class="footer-col">
       <h4 class="footer-heading">Contact Us</h4>
       @for (item of contactDetails; track item.id) {
-        <p>
-          @if (item.icon) { <i [class]="item.icon"></i> }
-          {{ item.detail }}
+        <!-- Icon + text side by side; a long e-mail address wraps inside
+             the column instead of widening it. -->
+        <p class="contact-line">
+          @if (item.icon) { <i [class]="item.icon" aria-hidden="true"></i> }
+          <span class="contact-text">{{ item.detail }}</span>
         </p>
       }
       @if (contactState === 'error') {
