@@ -193,6 +193,15 @@ export class SiteFooterComponent implements OnInit {
     return 'social-default';
   }
 
+  /**
+   * A contact detail split after each '.', '@', '/' and '-', so a long
+   * e-mail id wraps at those points ("principal.office.<wbr>college@<wbr>
+   * gmail.com") before it ever has to break inside a word.
+   */
+  breakParts(text: string | null | undefined): string[] {
+    return (text ?? '').split(/(?<=[.@/-])/);
+  }
+
   /** Visit count as fixed-width odometer digits (min 6). While the count is
    *  unavailable (SiteVisit API not reachable) the odometer shows dashes
    *  instead of vanishing — never a made-up number. */

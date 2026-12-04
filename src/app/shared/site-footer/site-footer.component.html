@@ -22,7 +22,7 @@
              the column instead of widening it. -->
         <p class="contact-line">
           @if (item.icon) { <i [class]="item.icon" aria-hidden="true"></i> }
-          <span class="contact-text">{{ item.detail }}</span>
+          <span class="contact-text">@for (part of breakParts(item.detail); track $index) {<ng-container>{{ part }}</ng-container><wbr>}</span>
         </p>
       }
       @if (contactState === 'error') {
