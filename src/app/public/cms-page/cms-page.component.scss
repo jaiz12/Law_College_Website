@@ -73,10 +73,15 @@
 }
 .paper::before{top:14px; left:14px; border-top:2px solid var(--brass); border-left:2px solid var(--brass);}
 .paper::after{bottom:14px; right:14px; border-bottom:2px solid var(--brass); border-right:2px solid var(--brass);}
-.content-figure{margin:0 0 32px;}
+.content-figure{margin:0 0 32px; text-align:center;}
+// The whole uploaded picture, never cropped: a square or portrait photo
+// (Principal's Message) keeps its own shape instead of being cut to a
+// wide strip. Wide photos still fill the paper's width.
 .content-image{
-  display:block; width:100%; max-height:460px; object-fit:cover;
+  display:inline-block; width:auto; height:auto;
+  max-width:100%; max-height:520px;
   border-radius:2px;
+  vertical-align:top;
 }
 // Full width of the paper, so an image centred in the CMS sits in the
 // middle of the page (QA STL-03), not of a narrower text column.
