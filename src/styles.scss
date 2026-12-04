@@ -295,3 +295,22 @@ html.nav-drawer-open {
     [style*="font-size"] { font-size: inherit !important; }
   }
 }
+
+/* Newspaper-style drop cap on the first real paragraph of CMS text
+   (marked by markDropCap via `safeHtml: true`): the first letter set large
+   in the display serif, ink black (not bold, not maroon), about three
+   lines tall. */
+.rich-text p.drop-cap::first-letter{
+  float:left;
+  font-family:var(--font-display);
+  font-size:5em;
+  line-height:.78;
+  font-weight:500;
+  font-style:normal;
+  text-transform:uppercase;
+  color:#111;
+  margin:.06em .08em 0 0;
+  padding-right:.02em;
+}
+/* Short lead text is already set large: a smaller cap keeps it in scale. */
+.rich-text.is-short p.drop-cap::first-letter{font-size:2.5em;}

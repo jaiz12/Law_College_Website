@@ -20,7 +20,7 @@
               }
             </button>
             @if (item.html) {
-              <div class="site-list-text rich-text" [innerHTML]="item.html | safeHtml"></div>
+              <div class="site-list-text rich-text" [innerHTML]="item.html | safeHtml: true"></div>
             }
           </li>
         }

@@ -79,3 +79,24 @@ export function htmlToPlainText(html: string | null | undefined): string {
 export function firstLineOfHtml(html: string | null | undefined): string {
   return htmlToTextLines(html)[0] ?? '';
 }
+
+/** A paragraph this long is body text, not a heading-like opening line. */
+const DROP_CAP_MIN_CHARS = 60;
+
+/**
+ * Marks the first real paragraph of (already sanitized) CMS HTML with
+ * `drop-cap`, styled in styles.scss as a newspaper drop cap. Short opening
+ * lines ("Our Anthem's Promise", "Dear Students,") are skipped so the big
+ * letter starts a full paragraph instead of a one-word line.
+ */
+export function markDropCap(html: string, doc: Document): string {
+  const box = doc.createElement('div');
+  box.innerHTML = html;
+  const first = Array.from(box.children).find(el =>
+    el.tagName === 'P' && (el.textContent ?? '').replace(/\s+/g, ' ').trim().length >= DROP_CAP_MIN_CHARS);
+  if (!first) {
+    return html;
+  }
+  first.classList.add('drop-cap');
+  return box.innerHTML;
+}

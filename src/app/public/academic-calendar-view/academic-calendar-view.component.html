@@ -11,7 +11,7 @@
         <section class="calendar-current">
           <p class="calendar-eyebrow">Current calendar</p>
           @if (calendar.hasContent) {
-            <div class="calendar-content rich-text" [innerHTML]="calendar.content | safeHtml"></div>
+            <div class="calendar-content rich-text" [innerHTML]="calendar.content | safeHtml: true"></div>
           }
           @if (calendar.fileUrl) {
             @if (calendar.isPdf) {

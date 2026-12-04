@@ -1,4 +1,4 @@
-import { decodeHtmlEntities, firstLineOfHtml, htmlToPlainText } from './rich-text.util';
+import { decodeHtmlEntities, firstLineOfHtml, htmlToPlainText, markDropCap } from './rich-text.util';
 
 describe('rich-text.util', () => {
   it('returns "" for null, undefined and empty input', () => {
@@ -46,5 +46,23 @@ describe('rich-text.util', () => {
 
   it('decodes numeric entities and leaves unknown ones alone', () => {
     expect(decodeHtmlEntities('&#8211; &#x2014; &bogus;')).toBe('– — &bogus;');
+  });
+});
+
+describe('markDropCap', () => {
+  const long = 'It is with immense pride and warmth that I welcome you to the college.';
+
+  it('marks the first paragraph long enough to be body text', () => {
+    const html = markDropCap(`<p><strong>Our Anthem's Promise</strong></p><p>${long}</p><p>${long}</p>`, document);
+    const box = document.createElement('div');
+    box.innerHTML = html;
+    const marked = box.querySelectorAll('p.drop-cap');
+    expect(marked.length).toBe(1);
+    expect(marked[0].textContent).toBe(long);
+  });
+
+  it('leaves text with no full paragraph unchanged', () => {
+    const html = '<p>Short line</p><ul><li>' + long + '</li></ul>';
+    expect(markDropCap(html, document)).toBe(html);
   });
 });
