@@ -80,7 +80,13 @@
             <!-- A leaf item (no children, e.g. "Media & Gallery") always
                  navigates and closes the drawer — same as Home — instead of
                  toggling a submenu that doesn't exist. -->
-            <a [routerLink]="(isDesktopNav || !item.children?.length) ? '/' + (item.children?.[0]?.path ?? item.path) : null"
+            <!-- A section header (About Us, Academics, ...) has no page of its
+                 own: it only opens its dropdown and never navigates. Only a
+                 leaf item (Media & Gallery) is a link. -->
+            <a [routerLink]="item.children?.length ? null : '/' + item.path"
+               [class.is-section]="item.children?.length"
+               [attr.role]="item.children?.length ? 'button' : null"
+               [attr.tabindex]="item.children?.length ? 0 : null"
                [attr.aria-expanded]="item.children?.length ? openSubmenuIndex === i : null"
                [attr.aria-haspopup]="item.children?.length ? true : null"
                (click)="item.children?.length ? toggleSubmenu(i, $event) : closeNav()">

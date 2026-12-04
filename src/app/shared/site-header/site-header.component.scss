@@ -409,3 +409,8 @@ button{font-family:inherit;}
   .brand-title ::ng-deep p + p{font-size:.56rem; letter-spacing:.14em; margin-top:3px;}
   .apply-btn{display:none;}
 }
+
+/* Section headers only open their dropdown (no page): no link cursor. */
+@media (min-width: 1321px){
+  .nav-inner > ul > li > a.is-section{cursor:default;}
+}
