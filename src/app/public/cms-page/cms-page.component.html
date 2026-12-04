@@ -62,6 +62,21 @@
           }
         }
 
+        @case ('stats') {
+          @if (stats.length) {
+            <ul class="stat-grid">
+              @for (stat of stats; track stat.id; let i = $index) {
+                <li class="stat" [appReveal]="(i % 4) * 0.07">
+                  <span class="stat-count">{{ stat.count }}</span>
+                  <span class="stat-title">{{ stat.title }}</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <ng-container *ngTemplateOutlet="emptyState"></ng-container>
+          }
+        }
+
         @case ('people') {
           <ng-container *ngTemplateOutlet="peopleGrid"></ng-container>
         }

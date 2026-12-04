@@ -1,7 +1,7 @@
 import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 import { HomeComponent } from './public/home/home.component';
 import { ComingSoonComponent } from './public/coming-soon/coming-soon.component';
-import { LEGACY_PAGE_REDIRECTS, SITE_PATHS, flattenSiteNav } from './services/site-links';
+import { LEGACY_PAGE_REDIRECTS, SITE_NAV, SITE_PATHS, flattenSiteNav } from './services/site-links';
 import { CMS_ITEM_PAGES, CMS_PAGES } from './services/cms-pages';
 
 const loadQuickLinkList = () =>
@@ -102,7 +102,15 @@ const pageRoutes: Routes = [
   }))
 ];
 
-const implementedPaths = new Set(pageRoutes.map(route => route.path));
+/**
+ * Section headers (About Us, Academics, ...) have no page of their own in the
+ * CMS: opening one goes to its first page instead of "Coming Soon".
+ */
+const sectionRoutes: Routes = SITE_NAV
+  .filter(item => item.children?.length)
+  .map(item => ({ path: item.path, redirectTo: item.children![0].path, pathMatch: 'full' as const }));
+
+const implementedPaths = new Set([...pageRoutes, ...sectionRoutes].map(route => route.path));
 
 /** Every other nav entry gets a "Coming Soon" page titled with its nav label. */
 const comingSoonRoutes: Routes = flattenSiteNav()
@@ -119,6 +127,7 @@ const legacyRoutes: Routes = Object.entries(LEGACY_PAGE_REDIRECTS)
 
 export const routes: Routes = [
   ...pageRoutes,
+  ...sectionRoutes,
   ...comingSoonRoutes,
   ...legacyRoutes,
   {

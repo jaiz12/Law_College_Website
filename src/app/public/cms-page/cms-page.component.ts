@@ -8,6 +8,7 @@ import { ApiService } from '../../services/api.service';
 import { CmsPageKind, itemSlug } from '../../services/cms-pages';
 import { CmsRow, assetUrl, isPdf, newestFirst, toCmsRow } from '../../services/cms-row';
 import { DocLink, linksOnlyDocs } from '../../services/doc-links.util';
+import { formatStatCount } from '../../services/format.util';
 import { htmlToPlainText } from '../../services/rich-text.util';
 import { SafeHtmlPipe } from '../../services/safe-html.pipe';
 import { SiteNavItem } from '../../services/site-links';
@@ -109,6 +110,10 @@ export class CmsPageComponent implements OnInit {
   readonly kind: CmsPageKind = this.route.snapshot.data['kind'] ?? 'content';
   readonly sectionTitle: string = this.route.snapshot.data['title'] ?? '';
   readonly itemBase: string | null = this.route.snapshot.data['itemBase'] ?? null;
+  /** content kind: only records whose title matches (see cms-pages.ts `match`). */
+  private readonly titleMatch: RegExp | null = this.route.snapshot.data['match']
+    ? new RegExp(this.route.snapshot.data['match'], 'i')
+    : null;
   pageTitle: string = this.sectionTitle;
 
   loading = true;
@@ -129,6 +134,8 @@ export class CmsPageComponent implements OnInit {
    * top-level positions (e.g. the Principal) first, then each level below.
    */
   tiers: CmsItemView[][] = [];
+  /** stats kind: CMS figures with a number and a label. */
+  stats: { id: number; title: string; count: string }[] = [];
   /** Photos that failed to load (missing on the server): show the initial. */
   readonly brokenPhotos = new Set<number>();
   /** Only a line or two of text: set larger, as a lead. */
@@ -151,6 +158,18 @@ export class CmsPageComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ([params, rows]) => {
+          if (this.kind === 'stats') {
+            this.stats = rows
+              .map((row: any) => ({
+                id: Number(row.id ?? row.Id) || 0,
+                title: String(row.title ?? row.Title ?? '').trim(),
+                count: formatStatCount(row.count ?? row.Count)
+              }))
+              .filter(stat => stat.title && stat.count)
+              .sort((a, b) => b.id - a.id);
+            this.loading = false;
+            return;
+          }
           const items = rows.map(row => this.toView(toCmsRow(row)));
           this.items = this.kind === 'people'
             ? items.sort((a, b) => a.displayOrder - b.displayOrder || a.id - b.id)
@@ -160,7 +179,9 @@ export class CmsPageComponent implements OnInit {
           if (this.kind === 'content') {
             // The CMS keeps one entry per content page; if there are ever
             // more, the newest one is the current one.
-            this.setRecord(this.items.find(item => item.html || item.imageUrl || item.fileUrl) ?? null);
+            this.setRecord(this.items.find(item =>
+              (!this.titleMatch || this.titleMatch.test(item.title)) && (item.html || item.imageUrl || item.fileUrl)
+            ) ?? null);
           } else if (this.kind === 'item') {
             const slug = params.get('item') ?? '';
             const record = this.items.find(item => itemSlug(item.title) === slug) ?? null;

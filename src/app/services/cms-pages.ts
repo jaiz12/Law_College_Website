@@ -12,21 +12,30 @@
  *   first (Student Achievers).
  * - `item`: one record of a CMS_ITEM_PAGES list, picked by its title slug,
  *   shown like a content page (routes only, not listed in CMS_PAGES).
+ * - `stats`: the CMS's figures (count + label), shown as number tiles.
+ *
+ * `match` (content only): pick the record whose title matches this
+ * case-insensitive pattern, for pages that are one record of a shared
+ * module (each programme page is one CMS "Our Program" entry).
  *
  * `api` is the path under API_URL (Law_College_API). Paths here are nav
  * paths from site-links.ts; the page heading/title is that nav entry's label.
  */
-export type CmsPageKind = 'content' | 'list' | 'people' | 'profiles' | 'item';
+export type CmsPageKind = 'content' | 'list' | 'people' | 'profiles' | 'item' | 'stats';
 
 export interface CmsPageConfig {
   kind: CmsPageKind;
   api: string;
+  match?: string;
 }
 
 const content = (api: string): CmsPageConfig => ({ kind: 'content', api });
 const list = (api: string): CmsPageConfig => ({ kind: 'list', api });
 const people = (api: string): CmsPageConfig => ({ kind: 'people', api });
 const profiles = (api: string): CmsPageConfig => ({ kind: 'profiles', api });
+const stats = (api: string): CmsPageConfig => ({ kind: 'stats', api });
+/** One CMS Home > Our Program entry, picked by its title. */
+const program = (match: string): CmsPageConfig => ({ kind: 'content', api: 'OurProgram', match });
 
 const aboutUs = (pageName: string) => content(`AboutUs/0/${pageName}`);
 const committee = (pageName: string) => content(`CommitteeAndCell/0/${pageName}`);
@@ -44,7 +53,9 @@ export const CMS_PAGES: Record<string, CmsPageConfig> = {
   'about/recognitions-and-affiliations': list('RecognitionsAndAffiliations'),
   'about/statutory-bodies': list('StatutoryBodies'),
 
-  // Academics
+  // Academics (programme pages: CMS Home > Our Program, matched by title)
+  'academics/ba-llb': program(String.raw`\bb\.?\s*a\b\W*ll\.?\s*b\b`),
+  'academics/llm': program(String.raw`\bll\.?\s*m\b`),
   'academics/syllabus': list('Syllabus'),
   'academics/research-and-publications': list('ResearchAndPublications'),
   'academics/academic-policies': content('AcademicPolicies'),
@@ -71,6 +82,8 @@ export const CMS_PAGES: Record<string, CmsPageConfig> = {
   'student-life/scholarships': studentLife('Scholarships'),
   'student-life/bus-service': studentLife('Bus Service'),
   'student-life/canteen': studentLife('Canteen'),
+  // No Student Life module for this; the CMS figures live under Home > Statistics.
+  'student-life/statistics': stats('Home/Statistics'),
 
   // Compliance/Disclosures
   'compliance-or-disclosures/nirf': compliance('NIRF'),
