@@ -10,7 +10,7 @@ import { AlumniRegisterComponent } from './public/alumni-register/alumni-registe
 import { CMS_PAGES } from './services/cms-pages';
 import { SERVER_RESPONSE } from './services/server-response.token';
 import { SiteTitleStrategy } from './services/site-title.strategy';
-import { SITE_PATHS } from './services/site-links';
+import { SITE_PATHS, flattenSiteNav } from './services/site-links';
 import { flushApi, provideTestConfig, provideTestHttp } from './testing/test-providers';
 
 const COLLEGE = 'Sikkim Government Law College';
@@ -73,10 +73,22 @@ describe('app routes', () => {
     expect(status).not.toHaveBeenCalled();
   });
 
-  it('gives nav pages without an implementation a Coming Soon page titled with the nav label', async () => {
-    await harness.navigateByUrl('/admissions/fee-structure', ComingSoonComponent);
+  it('backs every nav page with a CMS page or its own page - none is Coming Soon', async () => {
+    const fee = await harness.navigateByUrl('/admissions/fee-structure', CmsPageComponent);
+    expect(fee.api).toBe('FeeStructure');
     expect(heading()).toContain('Fee Structure');
-    expect(page()).toContain('Coming Soon');
+
+    for (const item of flattenSiteNav()) {
+      await harness.navigateByUrl('/' + item.path);
+      expect(page()).withContext(item.path).not.toContain('Coming Soon');
+    }
+  });
+
+  it('opens the first page of a section from its header path', async () => {
+    await harness.navigateByUrl('/about');
+    expect(url()).toBe('/about/general-overview');
+    await harness.navigateByUrl('/academics');
+    expect(url()).toBe('/academics/ba-llb');
   });
 
   it('serves every CMS module page (cms-pages.ts) with its nav label, endpoint and layout', async () => {

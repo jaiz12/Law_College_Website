@@ -1,3 +1,5 @@
+import { toCmsRow } from './cms-row';
+
 /**
  * Which nav pages are backed by a CMS module, and how each is shown.
  *
@@ -63,11 +65,18 @@ export const CMS_PAGES: Record<string, CmsPageConfig> = {
   // Admission
   'admissions/eligibility-admission-process-and-intake': list('EligibilityAdmissionProcessAndIntake'),
   'admissions/reservation-policy': content('ReservationPolicy'),
+  // Not in the API yet (CMS screen is an empty stub). Named like the other
+  // Admission modules, so once /api/FeeStructure exists the page fills in
+  // and the menu entry appears on its own.
+  'admissions/fee-structure': content('FeeStructure'),
+  'admissions/online-application': content('OnlineApplication'),
   'admissions/prospectus': list('Prospectus'),
   'admissions/contact-admission-office': content('ContactAdmissionOffice'),
 
   // Examination
   'examinations/notifications': list('Notifications'),
+  // Not in the API yet either; appears once /api/ExamSchedules exists.
+  'examinations/exam-schedules': list('ExamSchedules'),
   'examinations/results': content('Results'),
   'examinations/student-achievers': profiles('StudentAchievers'),
 
@@ -131,4 +140,22 @@ export function itemSlug(title: string | null | undefined): string {
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Whether a page's records give it something to show, by the same rules the
+ * page itself uses. Pages with nothing (or no API yet) are left out of the
+ * menu until the CMS has content for them.
+ */
+export function cmsHasContent(config: CmsPageConfig, rows: any[]): boolean {
+  if (config.kind === 'stats') {
+    return rows.some(row => String(row?.title ?? row?.Title ?? '').trim()
+      && String(row?.count ?? row?.Count ?? '').trim());
+  }
+  const records = rows.map(toCmsRow);
+  if (config.kind === 'content') {
+    const match = config.match ? new RegExp(config.match, 'i') : null;
+    return records.some(row => (!match || match.test(row.title)) && !!(row.html || row.image || row.file));
+  }
+  return records.length > 0;
 }
