@@ -46,7 +46,8 @@
   animation:banner-in .8s var(--ease-out) both;
 }
 .crumbs li + li::before{content:'›'; margin:0 12px; color:rgba(255,255,255,.4); font-size:.9rem;}
-.crumbs a, .crumb-text{color:rgba(255,255,255,.65); transition:color .25s ease;}
+.crumbs a, .crumb-text{color:rgba(255,255,255,.65); transition:color .25s ease; min-width:0; overflow-wrap:anywhere;}
+.crumbs li{min-width:0; max-width:100%; overflow-wrap:anywhere;}
 .crumbs a:hover{color:#fff;}
 .crumbs a:focus-visible{outline:2px solid #fff; outline-offset:3px;}
 .banner-title{

@@ -44,6 +44,9 @@ body {
   font-family: var(--font-body);
   color: var(--text);
   background: var(--grain), var(--parchment);
+  /* Any long CMS word (e-mail, URL, name) breaks onto the next line
+     instead of pushing past its box. */
+  overflow-wrap: break-word;
 }
 
 // ========= Buttons =========
